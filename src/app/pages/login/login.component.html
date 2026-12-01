@@ -1,11 +1,11 @@
 <app-navbar />
 <div class="container">
-  <main id="login-page">
-    <form class="login-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <main class="auth-page">
+    <form class="auth-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
       <h1>Log in</h1>
 
       @if (errors().length) {
-        <div class="login-error" role="alert">
+        <div class="auth-error" role="alert">
           @for (message of errors(); track $index) {
             <p>{{ message }}</p>
           }
@@ -39,6 +39,10 @@
       <button type="submit" [disabled]="submitting()">
         {{ submitting() ? 'Logging in…' : 'Log in' }}
       </button>
+
+      <p class="auth-switch">
+        No account? <a routerLink="/register" queryParamsHandling="preserve">Sign up</a>
+      </p>
     </form>
   </main>
 </div>

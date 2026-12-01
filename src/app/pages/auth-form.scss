@@ -1,10 +1,10 @@
-#login-page {
+.auth-page {
   display: flex;
   justify-content: center;
   margin-top: 4rem;
 }
 
-.login-card {
+.auth-card {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -72,9 +72,19 @@
       cursor: default;
     }
   }
+
+  .auth-switch {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    color: #b5b5b5;
+
+    a {
+      color: #f0f0f0;
+    }
+  }
 }
 
-.login-error {
+.auth-error {
   margin-bottom: 1rem;
   padding: 0.75rem 1rem;
   border-radius: 3px;

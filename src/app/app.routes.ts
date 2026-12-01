@@ -5,6 +5,8 @@ import {QuoteListComponent} from "./pages/quote-list/quote-list.component";
 import {PageNotFoundComponent} from "./pages/page-not-found/page-not-found.component";
 import {QuoteDetailComponent} from "./pages/quote-list/quote-detail/quote-detail.component";
 import {LoginComponent} from "./pages/login/login.component";
+import {RegisterComponent} from "./pages/register/register.component";
+import {guestGuard} from "./core/auth";
 
 export const routes: Routes = [
   {
@@ -30,7 +32,14 @@ export const routes: Routes = [
   {
     path: 'login',
     component: LoginComponent,
+    canActivate: [guestGuard],
     title: 'Quotiom | Log in'
+  },
+  {
+    path: 'register',
+    component: RegisterComponent,
+    canActivate: [guestGuard],
+    title: 'Quotiom | Sign up'
   },
   { path: '**',
     component: PageNotFoundComponent,

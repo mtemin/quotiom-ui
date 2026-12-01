@@ -1,17 +1,17 @@
 import { Component, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { getApiErrorMessages } from '../../core/api';
-import { AuthService } from '../../core/auth';
+import { AuthService, safeReturnUrl } from '../../core/auth';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [ReactiveFormsModule, NavbarComponent],
+  imports: [ReactiveFormsModule, RouterLink, NavbarComponent],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.scss',
+  styleUrl: '../auth-form.scss',
 })
 export class LoginComponent {
   private readonly auth = inject(AuthService);
@@ -41,15 +41,9 @@ export class LoginComponent {
       .login({ username: username.trim(), password })
       .pipe(finalize(() => this.submitting.set(false)))
       .subscribe({
-        next: () => this.router.navigateByUrl(this.safeReturnUrl()),
+        next: () => this.router.navigateByUrl(safeReturnUrl(this.route)),
         error: (err) =>
           this.errors.set(err instanceof Error ? [err.message] : getApiErrorMessages(err)),
       });
-  }
-
-  // only in-app paths, so ?returnUrl can't send the user to another site
-  private safeReturnUrl(): string {
-    const url = this.route.snapshot.queryParamMap.get('returnUrl');
-    return url && url.startsWith('/') && !url.startsWith('//') ? url : '/';
   }
 }

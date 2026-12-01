@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, PLATFORM_ID, afterNextRender, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
-import { Observable, finalize, map, shareReplay, tap, throwError } from 'rxjs';
+import { Observable, finalize, map, shareReplay, switchMap, tap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { BaseResponse } from '../api/api.models';
 import {
@@ -10,6 +10,7 @@ import {
   LoginRequest,
   LoginResponse,
   REFRESH_TOKEN_KEY,
+  RegisterRequest,
   RefreshTokenResponse,
   UserResponse,
 } from './auth.models';
@@ -51,6 +52,12 @@ export class AuthService {
       }),
       map(({ user }) => user),
     );
+  }
+
+  register(request: RegisterRequest): Observable<UserResponse> {
+    return this.http
+      .post<BaseResponse<number>>(`${this.baseUrl}/register`, request)
+      .pipe(switchMap(() => this.login({ username: request.username, password: request.password })));
   }
 
   refreshAccessToken(): Observable<string> {
