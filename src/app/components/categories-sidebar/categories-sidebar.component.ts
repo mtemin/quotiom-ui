@@ -28,7 +28,7 @@ export class CategoriesSidebarComponent {
   protected readonly famousPeople:FamousPeople[] = famousPeople;
   protected readonly movies:Movie[] = movies;
    ngOnInit(){
-     console.log(famousPeople)
+    //  console.log(famousPeople)
    }
 
   protected readonly books = books;

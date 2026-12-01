@@ -1,0 +1,63 @@
+<app-navbar />
+<div class="container">
+  <main class="browse-page">
+    @if (sourceType(); as type) {
+      <a class="back-link" [routerLink]="['/sources', type.slug]">← All {{ type.label.toLowerCase() }}</a>
+    } @else {
+      <a class="back-link" routerLink="/sources">← All sources</a>
+    }
+
+    @let s = state();
+    @if (s.status === 'loading') {
+      <div class="quote-skeleton" aria-busy="true"></div>
+      <div class="quote-skeleton"></div>
+    } @else if (s.status === 'error') {
+      <div class="browse-message browse-message--error" role="alert">
+        <p class="title">Couldn't load this source</p>
+        @for (message of s.messages; track $index) {
+          <p>{{ message }}</p>
+        }
+      </div>
+    } @else {
+      <header class="profile">
+        <p class="profile-kicker">
+          {{ sourceType()?.label ?? 'Source' }}
+          @if (s.data.source.year) {
+            · {{ s.data.source.year }}
+          }
+        </p>
+        <h1>{{ s.data.source.name }}</h1>
+      </header>
+
+      @if (people().length) {
+        <section class="related">
+          <h2 class="section-title">People quoted</h2>
+          <ul class="chips">
+            @for (person of people(); track person.id) {
+              <li>
+                <a class="chip" [routerLink]="['/people', person.id]">{{ person.name }}</a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section>
+        <h2 class="section-title">
+          Quotes<span class="count">{{ s.data.quotes.length }}</span>
+        </h2>
+        @for (quote of s.data.quotes; track quote.id) {
+          <app-quote
+            [id]="quote.id"
+            [text]="quote.text"
+            [author]="quote.authorName ?? 'Unknown author'"
+            [authorId]="quote.authorId"
+            [likes]="quote.likes.length"
+          />
+        } @empty {
+          <div class="browse-message"><p>No quotes from {{ s.data.source.name }} yet.</p></div>
+        }
+      </section>
+    }
+  </main>
+</div>

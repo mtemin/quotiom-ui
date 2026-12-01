@@ -14,6 +14,7 @@ export class QuoteComponent {
   @Input({required:true}) id!: number;
   @Input({required:true}) text!: string;
   @Input({required:true}) author?: string;
+  @Input() authorId?: number | null;
   @Input({required:true}) likes!: number;
 
 

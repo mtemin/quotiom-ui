@@ -39,14 +39,39 @@
     overflow-wrap: anywhere;
   }
 
-  .quote-author {
+  .quote-attribution {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem;
     margin: 0;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .quote-author {
     font-style: italic;
     font-weight: 600;
     text-transform: capitalize;
 
     &::before {
       content: "- ";
+    }
+  }
+
+  .quote-source {
+    color: #b5b5b5;
+
+    a {
+      color: #f0f0f0;
+      font-style: italic;
     }
   }
 

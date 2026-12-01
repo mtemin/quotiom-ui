@@ -1,0 +1,66 @@
+<app-navbar />
+<div class="container">
+  <main class="browse-page">
+    <a class="back-link" routerLink="/people">← All people</a>
+
+    @let s = state();
+    @if (s.status === 'loading') {
+      <div class="quote-skeleton" aria-busy="true"></div>
+      <div class="quote-skeleton"></div>
+    } @else if (s.status === 'error') {
+      <div class="browse-message browse-message--error" role="alert">
+        <p class="title">Couldn't load this person</p>
+        @for (message of s.messages; track $index) {
+          <p>{{ message }}</p>
+        }
+      </div>
+    } @else {
+      <header class="profile">
+        @if (s.data.person.title) {
+          <p class="profile-kicker">{{ s.data.person.title }}</p>
+        }
+        <h1>{{ s.data.person.name }}</h1>
+        @if (s.data.person.aliases?.length) {
+          <p class="profile-aliases">Also known as {{ s.data.person.aliases.join(', ') }}</p>
+        }
+        @if (s.data.person.description) {
+          <p class="profile-description">{{ s.data.person.description }}</p>
+        }
+      </header>
+
+      @if (quotedFrom().length) {
+        <section class="related">
+          <h2 class="section-title">Quoted from</h2>
+          <ul class="chips">
+            @for (source of quotedFrom(); track source.id) {
+              <li>
+                <a class="chip" [routerLink]="['/sources', source.slug, source.id]">
+                  {{ source.name }}
+                  @if (source.year) {
+                    ({{ source.year }})
+                  }
+                </a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section>
+        <h2 class="section-title">
+          Quotes<span class="count">{{ s.data.quotes.length }}</span>
+        </h2>
+        @for (quote of s.data.quotes; track quote.id) {
+          <app-quote
+            [id]="quote.id"
+            [text]="quote.text"
+            [author]="quote.authorName ?? s.data.person.name"
+            [likes]="quote.likes.length"
+          />
+        } @empty {
+          <div class="browse-message"><p>No quotes from {{ s.data.person.name }} yet.</p></div>
+        }
+      </section>
+    }
+  </main>
+</div>

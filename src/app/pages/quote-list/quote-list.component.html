@@ -30,6 +30,7 @@
               [id]="quote.id"
               [text]="quote.text"
               [author]="quote.authorName ?? 'Unknown author'"
+              [authorId]="quote.authorId"
               [likes]="quote.likes.length"/>
           } @empty {
             <div class="quote-list-message">

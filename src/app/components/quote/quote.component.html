@@ -1,17 +1,16 @@
-
-<a [routerLink]="['/quotes', id]">
 <article class="quote">
-  <p class="quote-text">
-{{text}}
-  </p>
+  <a class="quote-link" [routerLink]="['/quotes', id]">
+    <p class="quote-text">{{ text }}</p>
+  </a>
   <div class="quote-lower-body">
-    <p class="quote-author">
-      {{ author }}
-    </p>
+    @if (authorId != null) {
+      <a class="quote-author" [routerLink]="['/people', authorId]">{{ author }}</a>
+    } @else {
+      <p class="quote-author">{{ author }}</p>
+    }
     <p class="quote-likes">
       <i class="pi pi-thumbs-up" style="font-size: 0.8rem"></i>
-      {{likes}}
+      {{ likes }}
     </p>
   </div>
 </article>
-</a>

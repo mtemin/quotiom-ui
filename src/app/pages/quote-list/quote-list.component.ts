@@ -5,7 +5,7 @@ import { FilteringBarComponent } from '../../components/filtering-bar/filtering-
 import { CategoriesSidebarComponent } from '../../components/categories-sidebar/categories-sidebar.component';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { QuoteComponent } from '../../components/quote/quote.component';
-import { QuoteDto, QuoteService, QuoteStatus, getApiErrorMessages } from '../../core/api';
+import { QuoteDto, QuoteService, getApiErrorMessages, isListedQuote } from '../../core/api';
 
 type QuoteListState =
   | { status: 'loading' }
@@ -13,8 +13,6 @@ type QuoteListState =
   | { status: 'loaded'; quotes: QuoteDto[] };
 
 type SortBy = 'mostLiked' | 'recentlyAdded';
-
-const HIDDEN_STATUSES = new Set([QuoteStatus.Rejected, QuoteStatus.Deleted]);
 
 @Component({
   selector: 'app-quote-list',
@@ -39,7 +37,7 @@ export class QuoteListComponent {
     this.quoteService.getAll().pipe(
       map((quotes): QuoteListState => ({
         status: 'loaded',
-        quotes: quotes.filter((q) => !HIDDEN_STATUSES.has(q.status)),
+        quotes: quotes.filter(isListedQuote),
       })),
       catchError((err) => of<QuoteListState>({ status: 'error', messages: getApiErrorMessages(err) })),
       startWith<QuoteListState>({ status: 'loading' }),

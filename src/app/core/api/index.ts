@@ -2,4 +2,8 @@ export * from './api.models';
 export * from './crud.service';
 export * from './category.service';
 export * from './quote.service';
+export * from './person.service';
+export * from './quote-source.service';
+export * from './source-types';
+export * from './load-state';
 export * from './auth.interceptor';

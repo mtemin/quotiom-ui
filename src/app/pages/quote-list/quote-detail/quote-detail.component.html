@@ -30,7 +30,26 @@
         “{{ s.quote.text }}”
       </blockquote>
 
-      <p class="quote-author">{{ s.quote.authorName ?? 'Unknown author' }}</p>
+      <p class="quote-attribution">
+        @if (s.quote.authorId != null) {
+          <a class="quote-author" [routerLink]="['/people', s.quote.authorId]">{{ s.quote.authorName ?? 'Unknown author' }}</a>
+        } @else {
+          <span class="quote-author">{{ s.quote.authorName ?? 'Unknown author' }}</span>
+        }
+        @if (s.source; as link) {
+          <span class="quote-source">
+            from
+            @if (link.type) {
+              <a [routerLink]="['/sources', link.type.slug, link.source.id]">{{ link.source.name }}</a>
+            } @else {
+              {{ link.source.name }}
+            }
+            @if (link.source.year) {
+              ({{ link.source.year }})
+            }
+          </span>
+        }
+      </p>
 
       @if (s.quote.description) {
         <p class="quote-description">{{ s.quote.description }}</p>

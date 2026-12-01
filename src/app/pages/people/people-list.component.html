@@ -1,0 +1,72 @@
+<app-navbar />
+<div class="container">
+  <main class="browse-page">
+    <header class="browse-header">
+      <h1>People</h1>
+      <input
+        type="search"
+        class="browse-search"
+        placeholder="Search by name"
+        aria-label="Search people"
+        [value]="searchTerm()"
+        (input)="searchTerm.set($any($event.target).value)"
+      />
+    </header>
+
+    @if (titles().length) {
+      <div class="chips chips--labels" role="group" aria-label="Filter by title">
+        <button
+          type="button"
+          class="chip"
+          [class.active]="selectedTitle() === null"
+          (click)="selectedTitle.set(null)"
+        >
+          All
+        </button>
+        @for (title of titles(); track title) {
+          <button
+            type="button"
+            class="chip"
+            [class.active]="selectedTitle() === title"
+            (click)="selectedTitle.set(title)"
+          >
+            {{ title }}
+          </button>
+        }
+      </div>
+    }
+
+    @let s = state();
+    @if (s.status === 'loading') {
+      <div class="card-grid" aria-busy="true">
+        @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+          <div class="card-skeleton"></div>
+        }
+      </div>
+    } @else if (s.status === 'error') {
+      <div class="browse-message browse-message--error" role="alert">
+        <p class="title">Couldn't load people</p>
+        @for (message of s.messages; track $index) {
+          <p>{{ message }}</p>
+        }
+      </div>
+    } @else {
+      <ul class="card-grid">
+        @for (person of visiblePeople(); track person.id) {
+          <li>
+            <a class="card" [routerLink]="['/people', person.id]">
+              <span class="card-title">{{ person.name }}</span>
+              @if (person.title) {
+                <span class="card-meta">{{ person.title }}</span>
+              }
+            </a>
+          </li>
+        } @empty {
+          <li class="browse-message">
+            <p>{{ s.data.length ? 'No one matches your search.' : 'No people yet.' }}</p>
+          </li>
+        }
+      </ul>
+    }
+  </main>
+</div>

@@ -9,14 +9,23 @@ import {
   CategoryService,
   QuoteDto,
   QuoteService,
+  QuoteSourceDto,
+  QuoteSourceService,
   QuoteStatus,
+  SourceTypeInfo,
   getApiErrorMessages,
+  sourceTypeOf,
 } from '../../../core/api';
+
+interface SourceLink {
+  source: QuoteSourceDto;
+  type?: SourceTypeInfo;
+}
 
 type QuoteDetailState =
   | { status: 'loading' }
   | { status: 'error'; messages: string[] }
-  | { status: 'loaded'; quote: QuoteDto; categories: CategoryDto[] };
+  | { status: 'loaded'; quote: QuoteDto; categories: CategoryDto[]; source: SourceLink | null };
 
 const LANGUAGE_NAMES: Record<string, string> = { tr: 'Türkçe', en: 'English' };
 
@@ -31,6 +40,7 @@ export class QuoteDetailComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly quoteService = inject(QuoteService);
   private readonly categoryService = inject(CategoryService);
+  private readonly sourceService = inject(QuoteSourceService);
 
   protected readonly QuoteStatus = QuoteStatus;
 
@@ -64,9 +74,17 @@ export class QuoteDetailComponent {
             )
           : of([] as CategoryDto[]);
 
-        return forkJoin([of(quote), categories$]);
+        const source$ =
+          quote.sourceId != null
+            ? this.sourceService.getById(quote.sourceId).pipe(
+                map((source): SourceLink => ({ source, type: sourceTypeOf(source.sourceType) })),
+                catchError(() => of(null)),
+              )
+            : of(null);
+
+        return forkJoin([of(quote), categories$, source$]);
       }),
-      map(([quote, categories]): QuoteDetailState => ({ status: 'loaded', quote, categories })),
+      map(([quote, categories, source]): QuoteDetailState => ({ status: 'loaded', quote, categories, source })),
       catchError((err) => of<QuoteDetailState>({ status: 'error', messages: getApiErrorMessages(err) })),
       startWith<QuoteDetailState>({ status: 'loading' }),
     );

@@ -7,6 +7,10 @@ import {QuoteDetailComponent} from "./pages/quote-list/quote-detail/quote-detail
 import {LoginComponent} from "./pages/login/login.component";
 import {RegisterComponent} from "./pages/register/register.component";
 import {guestGuard} from "./core/auth";
+import {PeopleListComponent} from "./pages/people/people-list.component";
+import {PersonDetailComponent} from "./pages/people/person-detail.component";
+import {SourceListComponent} from "./pages/sources/source-list.component";
+import {SourceDetailComponent} from "./pages/sources/source-detail.component";
 
 export const routes: Routes = [
   {
@@ -28,6 +32,31 @@ export const routes: Routes = [
     path: 'quotes/:id',
     component: QuoteDetailComponent,
     title: 'Quotes'
+  },
+  {
+    path: 'people',
+    component: PeopleListComponent,
+    title: 'Quotiom | People'
+  },
+  {
+    path: 'people/:id',
+    component: PersonDetailComponent,
+    title: 'Quotiom | People'
+  },
+  {
+    path: 'sources',
+    redirectTo: 'sources/books',
+    pathMatch: 'full'
+  },
+  {
+    path: 'sources/:type',
+    component: SourceListComponent,
+    title: 'Quotiom | Sources'
+  },
+  {
+    path: 'sources/:type/:id',
+    component: SourceDetailComponent,
+    title: 'Quotiom | Sources'
   },
   {
     path: 'login',

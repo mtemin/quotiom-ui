@@ -53,6 +53,7 @@ export interface QuoteDto extends BaseEntity {
   authorId?: number | null;
   authorName?: string | null;
   sourceId?: number | null;
+  sourceName?: string | null;
   status: QuoteStatus;
   quoteGroupId?: number | null;
   quoteCategoryIds: QuoteCategoryDto[];
@@ -70,3 +71,27 @@ export interface CreateQuoteRequest {
 }
 
 export type UpdateQuoteRequest = CreateQuoteRequest;
+
+export interface PersonDto {
+  id: number;
+  name: string;
+  aliases: string[];
+  title?: string | null;
+  description?: string | null;
+}
+
+export enum QuoteSourceType {
+  Movies = 1,
+  Books = 2,
+  Anime = 3,
+  Music = 4,
+  Idioms = 5,
+  Proverbs = 6,
+}
+
+export interface QuoteSourceDto {
+  id: number;
+  name: string;
+  year?: number | null;
+  sourceType: QuoteSourceType;
+}

@@ -1,54 +1,72 @@
+:host {
+  display: block;
 
-  :host {
-  a{
+  .quote {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 3px;
+    background-color: #353535;
+    color: #d9d9d9;
+    cursor: pointer;
+
+    &:hover {
+      color: white;
+    }
+  }
+
+  .quote-link {
+    color: inherit;
     text-decoration: none;
-    color:#d9d9d9;
-    &:hover{
-      color:white;
-    }
 
-    article{
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background-color: #353535;
-      //color:#d9d9d9;
-
-      border-radius: 3px;
-      padding: 0.4rem 0.8rem;
-      margin-bottom: 1rem;
-      cursor: pointer;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
     }
-    &:hover{
-      color:white;
-    }
+  }
 
-    .quote-text {
+  .quote-text {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .quote-lower-body {
+    display: flex;
+    justify-content: space-between;
+    margin: 1rem 0 0 0;
+
+    .quote-author {
       margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+      color: inherit;
+      font-style: italic;
+      font-weight: 600;
+      text-decoration: none;
+      text-transform: capitalize;
 
-    .quote-lower-body {
-      display: flex;
-      justify-content: space-between;
-      margin:1rem 0 0 0;
-      .quote-author {
-        margin:0;
-        font-style: italic;
-        font-weight: 600;
-        text-transform: capitalize;
-        &::before{
-          content:"-";
-        }
-      }
-
-      .quote-likes {
-        margin:0;
-        font-style: italic;
-        font-size:0.8rem;
+      &::before {
+        content: "-";
       }
     }
+
+    a.quote-author {
+      position: relative;
+      z-index: 1;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .quote-likes {
+      margin: 0;
+      font-style: italic;
+      font-size: 0.8rem;
+    }
   }
-  }
+}

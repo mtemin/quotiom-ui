@@ -1,0 +1,74 @@
+<app-navbar />
+<div class="container">
+  <main class="browse-page">
+    <nav class="chips" aria-label="Source types">
+      @for (t of sourceTypes; track t.slug) {
+        <a class="chip" [routerLink]="['/sources', t.slug]" routerLinkActive="active">{{ t.label }}</a>
+      }
+    </nav>
+
+    @if (sourceType(); as type) {
+      <header class="browse-header">
+        <h1>{{ type.label }}</h1>
+        <input
+          type="search"
+          class="browse-search"
+          [placeholder]="'Search ' + type.label.toLowerCase()"
+          [attr.aria-label]="'Search ' + type.label.toLowerCase()"
+          [value]="searchTerm()"
+          (input)="searchTerm.set($any($event.target).value)"
+        />
+      </header>
+
+      <div class="chips" role="group" aria-label="Sort">
+        <button type="button" class="chip" [class.active]="sortBy() === 'name'" (click)="sortBy.set('name')">
+          A–Z
+        </button>
+        <button type="button" class="chip" [class.active]="sortBy() === 'newest'" (click)="sortBy.set('newest')">
+          Newest
+        </button>
+        <button type="button" class="chip" [class.active]="sortBy() === 'oldest'" (click)="sortBy.set('oldest')">
+          Oldest
+        </button>
+      </div>
+
+      @let s = state();
+      @if (s.status === 'loading') {
+        <div class="card-grid" aria-busy="true">
+          @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+            <div class="card-skeleton"></div>
+          }
+        </div>
+      } @else if (s.status === 'error') {
+        <div class="browse-message browse-message--error" role="alert">
+          <p class="title">Couldn't load {{ type.label.toLowerCase() }}</p>
+          @for (message of s.messages; track $index) {
+            <p>{{ message }}</p>
+          }
+        </div>
+      } @else {
+        <ul class="card-grid">
+          @for (source of visibleSources(); track source.id) {
+            <li>
+              <a class="card" [routerLink]="['/sources', type.slug, source.id]">
+                <span class="card-title">{{ source.name }}</span>
+                @if (source.year) {
+                  <span class="card-meta">{{ source.year }}</span>
+                }
+              </a>
+            </li>
+          } @empty {
+            <li class="browse-message">
+              <p>{{ searchTerm().trim() ? 'Nothing matches your search.' : 'No ' + type.label.toLowerCase() + ' yet.' }}</p>
+            </li>
+          }
+        </ul>
+      }
+    } @else {
+      <div class="browse-message" role="alert">
+        <p class="title">Unknown source type</p>
+        <p>Pick one of the types above.</p>
+      </div>
+    }
+  </main>
+</div>
