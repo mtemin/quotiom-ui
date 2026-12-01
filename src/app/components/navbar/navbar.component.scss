@@ -15,4 +15,30 @@ nav{
           color:#252525;
         }
       }
+
+      .nav-auth{
+        margin-left:auto;
+        display:flex;
+        align-items:center;
+
+        .nav-user{
+          padding: 0 1rem;
+          color:#a8a8a8;
+        }
+
+        button{
+          padding: 0.5rem 1rem;
+          border:none;
+          background:none;
+          color: #d9d9d9;
+          font: inherit;
+          font-size: 1.2rem;
+          cursor:pointer;
+          &:hover{
+            transition:0.2s ease-in-out;
+            background-color: #a8a8a8;
+            color:#252525;
+          }
+        }
+      }
 }

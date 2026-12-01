@@ -47,7 +47,7 @@ export class LoginComponent {
       });
   }
 
-  /** Only allow in-app paths so ?returnUrl can't redirect to another site. */
+  // only in-app paths, so ?returnUrl can't send the user to another site
   private safeReturnUrl(): string {
     const url = this.route.snapshot.queryParamMap.get('returnUrl');
     return url && url.startsWith('/') && !url.startsWith('//') ? url : '/';

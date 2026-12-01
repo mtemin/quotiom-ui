@@ -1,5 +1,6 @@
-  import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import {RouterLink} from "@angular/router";
+import { AuthService } from '../../core/auth';
 
 @Component({
   selector: 'app-navbar',
@@ -11,5 +12,5 @@ import {RouterLink} from "@angular/router";
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {
-
+  protected readonly auth = inject(AuthService);
 }
