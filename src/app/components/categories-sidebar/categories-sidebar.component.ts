@@ -22,13 +22,14 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
   encapsulation: ViewEncapsulation.None,
 })
 export class CategoriesSidebarComponent {
-  protected readonly topics = toSignal(orEmpty(inject(CategoryService).getAll()), { initialValue: [] });
+  protected readonly topics = toSignal(orEmpty(inject(CategoryService).getAllWithQuotes()), {
+    initialValue: [],
+  });
   protected readonly people = toSignal(orEmpty(inject(PersonService).getAll()), { initialValue: [] });
   private readonly sources = toSignal(orEmpty(inject(QuoteSourceService).getAll()), {
     initialValue: [],
   });
 
-  protected readonly sortedTopics = computed(() => [...this.topics()].sort(byName));
   protected readonly sortedPeople = computed(() => [...this.people()].sort(byName));
   protected readonly books = computed(() =>
     this.sources().filter((s) => s.sourceType === QuoteSourceType.Books).sort(byName),

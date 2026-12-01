@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { map } from 'rxjs';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import {
   CategoryDto,
@@ -33,12 +32,7 @@ const CARDS: BrowseCard[] = [
 export class CategoriesComponent {
   protected readonly cards = CARDS;
 
-  protected readonly topics = toSignal(
-    toLoadState(
-      inject(CategoryService)
-        .getAll()
-        .pipe(map((topics) => [...topics].sort((a, b) => a.name.localeCompare(b.name, 'tr')))),
-    ),
-    { initialValue: LOADING as LoadState<CategoryDto[]> },
-  );
+  protected readonly topics = toSignal(toLoadState(inject(CategoryService).getAllWithQuotes()), {
+    initialValue: LOADING as LoadState<CategoryDto[]>,
+  });
 }

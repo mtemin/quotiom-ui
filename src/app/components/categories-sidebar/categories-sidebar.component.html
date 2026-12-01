@@ -3,7 +3,7 @@
     <p-accordion-panel value="0">
       <p-accordion-header class="p-accordion-header-link">Topics</p-accordion-header>
       <p-accordion-content>
-        @for (topic of sortedTopics(); track topic.id) {
+        @for (topic of topics(); track topic.id) {
           <a class="topic-link" [routerLink]="['/categories', topic.id]">{{ topic.name }}</a>
         }
       </p-accordion-content>
