@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink, RouterLinkActive } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import {
@@ -8,7 +8,6 @@ import {
   LoadState,
   QuoteSourceDto,
   QuoteSourceService,
-  SOURCE_TYPES,
   sourceTypeBySlug,
   toLoadState,
 } from '../../core/api';
@@ -18,14 +17,13 @@ type SortBy = 'name' | 'newest' | 'oldest';
 @Component({
   selector: 'app-source-list',
   standalone: true,
-  imports: [NavbarComponent, RouterLink, RouterLinkActive],
+  imports: [NavbarComponent, RouterLink],
   templateUrl: './source-list.component.html',
   styleUrl: '../browse.scss',
 })
 export class SourceListComponent {
   private readonly sourceService = inject(QuoteSourceService);
 
-  protected readonly sourceTypes = SOURCE_TYPES;
   protected readonly searchTerm = signal('');
   protected readonly sortBy = signal<SortBy>('name');
 

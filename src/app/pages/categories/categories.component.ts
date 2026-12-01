@@ -1,51 +1,44 @@
-import {Component, Injectable,} from '@angular/core';
-import { NavbarComponent } from "../../components/navbar/navbar.component";
-import { CategoryCardComponent } from "../../components/category-card/category-card.component";
-import categories from "../../mockDB/categories";
-import {CommonModule, NgClass, NgForOf} from "@angular/common";
-import { Category } from "../../models/Category";
-import { Observable } from "rxjs";
-import { SubcategoryListComponent } from "../../components/subcategory-list/subcategory-list.component";
-import {select, Store} from "@ngrx/store";
-import { increment, decrement, reset } from "../../state/counter/counter.actions";
-import {setCurrentCategory} from "../../state/currentCategory/currentCategory.actions"; // Import action creators
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { map } from 'rxjs';
+import { NavbarComponent } from '../../components/navbar/navbar.component';
+import {
+  CategoryDto,
+  CategoryService,
+  LOADING,
+  LoadState,
+  SOURCE_TYPES,
+  toLoadState,
+} from '../../core/api';
+
+interface BrowseCard {
+  label: string;
+  description: string;
+  link: string[];
+}
+
+const CARDS: BrowseCard[] = [
+  { label: 'People', description: 'Authors, leaders, celebrities', link: ['/people'] },
+  ...SOURCE_TYPES.map((t) => ({ label: t.label, description: t.description, link: ['/sources', t.slug] })),
+];
 
 @Component({
   selector: 'app-categories',
   standalone: true,
-  imports: [
-    NgForOf,
-    // NgClass,
-    CommonModule,
-    NavbarComponent,
-    CategoryCardComponent,
-    SubcategoryListComponent,
-  ],
+  imports: [NavbarComponent, RouterLink],
   templateUrl: './categories.component.html',
-  styleUrl: './categories.component.scss',
-  host: { 'class': 'categories-component' }
+  styleUrls: ['../browse.scss', './categories.component.scss'],
 })
 export class CategoriesComponent {
+  protected readonly cards = CARDS;
 
-  categories: Category[] = categories;
-  currentCategory$: Observable<string>;
-
-
-  constructor(private store: Store<{ currentCategory:string }>) {
-    this.currentCategory$ = store.select('currentCategory');
-
-  }
-
-  solagit(category: string) {
-    let categoryCard = document.querySelector(`#${category}-topic`);
-    if (categoryCard) {
-      categoryCard.classList.toggle('soldayim-abi');
-    } else {
-      console.log("btn is null");
-    }
-  }
-
-  setSelectedCategory(category: string) {
-    this.store.dispatch(setCurrentCategory({category:category}));
-  }
+  protected readonly topics = toSignal(
+    toLoadState(
+      inject(CategoryService)
+        .getAll()
+        .pipe(map((topics) => [...topics].sort((a, b) => a.name.localeCompare(b.name, 'tr')))),
+    ),
+    { initialValue: LOADING as LoadState<CategoryDto[]> },
+  );
 }

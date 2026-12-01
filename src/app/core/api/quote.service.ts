@@ -13,6 +13,10 @@ export class QuoteService extends CrudService<QuoteDto, CreateQuoteRequest, Upda
     super('quote');
   }
 
+  getByCategory(categoryId: number): Observable<QuoteDto[]> {
+    return this.getList(`${this.baseUrl}/category/${categoryId}`);
+  }
+
   getByAuthor(personId: number): Observable<QuoteDto[]> {
     return this.getList(`${this.baseUrl}/author/${personId}`);
   }

@@ -4,7 +4,7 @@
     @if (sourceType(); as type) {
       <a class="back-link" [routerLink]="['/sources', type.slug]">← All {{ type.label.toLowerCase() }}</a>
     } @else {
-      <a class="back-link" routerLink="/sources">← All sources</a>
+      <a class="back-link" routerLink="/categories">← Categories</a>
     }
 
     @let s = state();

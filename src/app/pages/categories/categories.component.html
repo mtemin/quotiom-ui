@@ -1,25 +1,47 @@
-<app-navbar/>
-
+<app-navbar />
 <div class="container">
-  <button id="solagidecekbuton" (click)="solagit('people')" >sola git lan</button>
-<!--  <button (click)="increment()">Increment</button>-->
+  <main class="browse-page">
+    <header class="browse-header">
+      <h1>Categories</h1>
+    </header>
 
-<!--  <div>Current Count: {{ count$ | async }}</div>-->
+    <ul class="card-grid">
+      @for (card of cards; track card.label) {
+        <li>
+          <a class="card" [routerLink]="card.link">
+            <span class="card-title">{{ card.label }}</span>
+            <span class="card-description">{{ card.description }}</span>
+          </a>
+        </li>
+      }
+    </ul>
 
-<!--  <button (click)="decrement()">Decrement</button>-->
+    <section class="topics">
+      <h2 class="section-title">Topics</h2>
 
-<!--  <button (click)="reset()">Reset Counter</button>-->
-<section id="categories">
-  <p>
-<!--    selectedCategory={{selectedCategory$|async}}-->
-  </p>
-  <app-category-card *ngFor="let category of categories"
-                     [categoryName]="category.name"
-                     [categoryDescription]="category.description"
-                     [id]="category.name+'-topic'"
-                     (click)="setSelectedCategory(category.name)"
-/>
-</section>
-  <p id="testosas">{{currentCategory$ | async}}</p>
-  <app-subcategory-list/>
+      @let s = topics();
+      @if (s.status === 'loading') {
+        <div class="card-skeleton" aria-busy="true"></div>
+      } @else if (s.status === 'error') {
+        <div class="browse-message browse-message--error" role="alert">
+          <p class="title">Couldn't load topics</p>
+          @for (message of s.messages; track $index) {
+            <p>{{ message }}</p>
+          }
+        </div>
+      } @else {
+        <ul class="chips chips--labels">
+          @for (topic of s.data; track topic.id) {
+            <li>
+              <a class="chip" [routerLink]="['/categories', topic.id]" [title]="topic.description ?? ''">
+                {{ topic.name }}
+              </a>
+            </li>
+          } @empty {
+            <li class="browse-message"><p>No topics yet.</p></li>
+          }
+        </ul>
+      }
+    </section>
+  </main>
 </div>

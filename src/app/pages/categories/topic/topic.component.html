@@ -1,0 +1,44 @@
+<app-navbar />
+<div class="container">
+  <main class="browse-page">
+    <a class="back-link" routerLink="/categories">← Categories</a>
+
+    @let s = state();
+    @if (s.status === 'loading') {
+      <div class="quote-skeleton" aria-busy="true"></div>
+      <div class="quote-skeleton"></div>
+    } @else if (s.status === 'error') {
+      <div class="browse-message browse-message--error" role="alert">
+        <p class="title">Couldn't load this topic</p>
+        @for (message of s.messages; track $index) {
+          <p>{{ message }}</p>
+        }
+      </div>
+    } @else {
+      <header class="profile">
+        <p class="profile-kicker">Topic</p>
+        <h1 class="topic-name">{{ s.data.topic.name }}</h1>
+        @if (s.data.topic.description) {
+          <p class="profile-description">{{ s.data.topic.description }}</p>
+        }
+      </header>
+
+      <section>
+        <h2 class="section-title">
+          Quotes<span class="count">{{ s.data.quotes.length }}</span>
+        </h2>
+        @for (quote of s.data.quotes; track quote.id) {
+          <app-quote
+            [id]="quote.id"
+            [text]="quote.text"
+            [author]="quote.authorName ?? 'Unknown author'"
+            [authorId]="quote.authorId"
+            [likes]="quote.likes.length"
+          />
+        } @empty {
+          <div class="browse-message"><p>No quotes about {{ s.data.topic.name }} yet.</p></div>
+        }
+      </section>
+    }
+  </main>
+</div>

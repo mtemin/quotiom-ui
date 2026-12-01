@@ -87,6 +87,9 @@ export enum QuoteSourceType {
   Music = 4,
   Idioms = 5,
   Proverbs = 6,
+  Cartoons = 7,
+  CopyPasta = 8,
+  BumperStickers = 9,
 }
 
 export interface QuoteSourceDto {

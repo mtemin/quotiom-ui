@@ -11,6 +11,10 @@
 //  }
 //}
 
+#categories-sidebar .topic-link{
+  text-transform: capitalize;
+}
+
 #categories-sidebar .p-accordion{
   p-accordion-header{
     color: whitesmoke;
@@ -22,7 +26,6 @@
     a{
       display:block;
       color: whitesmoke;
-      text-transform: capitalize;
       font-size:0.9rem;
       text-decoration:none;
       opacity:0.8;

@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Observable, catchError, forkJoin, map, of, startWith, switchMap } from 'rxjs';
+import { AngleLeft } from '@primeicons/angular';
 import { NavbarComponent } from '../../../components/navbar/navbar.component';
 import {
   CategoryDto,
@@ -32,7 +33,7 @@ const LANGUAGE_NAMES: Record<string, string> = { tr: 'Türkçe', en: 'English' }
 @Component({
   selector: 'app-quote-detail',
   standalone: true,
-  imports: [NavbarComponent, RouterLink, DatePipe],
+  imports: [NavbarComponent, RouterLink, DatePipe, AngleLeft],
   templateUrl: './quote-detail.component.html',
   styleUrl: './quote-detail.component.scss',
 })

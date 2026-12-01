@@ -1,11 +1,7 @@
 <app-navbar />
 <div class="container">
   <main class="browse-page">
-    <nav class="chips" aria-label="Source types">
-      @for (t of sourceTypes; track t.slug) {
-        <a class="chip" [routerLink]="['/sources', t.slug]" routerLinkActive="active">{{ t.label }}</a>
-      }
-    </nav>
+    <a class="back-link" routerLink="/categories">← Categories</a>
 
     @if (sourceType(); as type) {
       <header class="browse-header">
@@ -67,7 +63,7 @@
     } @else {
       <div class="browse-message" role="alert">
         <p class="title">Unknown source type</p>
-        <p>Pick one of the types above.</p>
+        <p>Pick one from <a routerLink="/categories">Categories</a>.</p>
       </div>
     }
   </main>

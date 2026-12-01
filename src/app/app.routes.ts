@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import {HomeComponent} from './pages/home/home.component';
 import {CategoriesComponent} from "./pages/categories/categories.component";
+import {TopicComponent} from "./pages/categories/topic/topic.component";
 import {QuoteListComponent} from "./pages/quote-list/quote-list.component";
 import {PageNotFoundComponent} from "./pages/page-not-found/page-not-found.component";
 import {QuoteDetailComponent} from "./pages/quote-list/quote-detail/quote-detail.component";
@@ -24,6 +25,11 @@ export const routes: Routes = [
     title: 'Quote Categories'
   },
   {
+    path: 'categories/:id',
+    component: TopicComponent,
+    title: 'Quotiom | Topics'
+  },
+  {
     path: 'quotes',
     component: QuoteListComponent,
     title: 'Quotes'
@@ -45,7 +51,7 @@ export const routes: Routes = [
   },
   {
     path: 'sources',
-    redirectTo: 'sources/books',
+    redirectTo: 'categories',
     pathMatch: 'full'
   },
   {
