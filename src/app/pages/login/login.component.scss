@@ -1,0 +1,87 @@
+#login-page {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+}
+
+.login-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 360px;
+  padding: 2rem;
+  border-radius: 3px;
+  background-color: #353535;
+
+  h1 {
+    margin: 0 0 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #f0f0f0;
+  }
+
+  label {
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+    color: #b5b5b5;
+  }
+
+  input {
+    margin-bottom: 1rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #4a4a4a;
+    border-radius: 3px;
+    background-color: #252525;
+    color: #f0f0f0;
+    font: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: #a8a8a8;
+    }
+
+    &.invalid {
+      border-color: #d46a6a;
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  .field-error {
+    margin-bottom: 1rem;
+    color: #d46a6a;
+  }
+
+  button {
+    margin-top: 0.5rem;
+    padding: 0.65rem;
+    border: none;
+    border-radius: 3px;
+    background-color: #d9d9d9;
+    color: #252525;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+
+    &:hover:not(:disabled) {
+      background-color: #a8a8a8;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+  }
+}
+
+.login-error {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 3px;
+  background-color: rgba(212, 106, 106, 0.15);
+  color: #e89a9a;
+
+  p {
+    margin: 0;
+  }
+}

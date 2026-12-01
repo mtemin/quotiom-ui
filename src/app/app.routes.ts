@@ -4,6 +4,7 @@ import {CategoriesComponent} from "./pages/categories/categories.component";
 import {QuoteListComponent} from "./pages/quote-list/quote-list.component";
 import {PageNotFoundComponent} from "./pages/page-not-found/page-not-found.component";
 import {QuoteDetailComponent} from "./pages/quote-list/quote-detail/quote-detail.component";
+import {LoginComponent} from "./pages/login/login.component";
 
 export const routes: Routes = [
   {
@@ -25,6 +26,11 @@ export const routes: Routes = [
     path: 'quotes/:id',
     component: QuoteDetailComponent,
     title: 'Quotes'
+  },
+  {
+    path: 'login',
+    component: LoginComponent,
+    title: 'Quotiom | Log in'
   },
   { path: '**',
     component: PageNotFoundComponent,

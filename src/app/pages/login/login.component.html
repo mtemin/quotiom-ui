@@ -1,0 +1,44 @@
+<app-navbar />
+<div class="container">
+  <main id="login-page">
+    <form class="login-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h1>Log in</h1>
+
+      @if (errors().length) {
+        <div class="login-error" role="alert">
+          @for (message of errors(); track $index) {
+            <p>{{ message }}</p>
+          }
+        </div>
+      }
+
+      <label for="username">Username</label>
+      <input
+        id="username"
+        type="text"
+        formControlName="username"
+        autocomplete="username"
+        [class.invalid]="form.controls.username.invalid && form.controls.username.touched"
+      />
+      @if (form.controls.username.invalid && form.controls.username.touched) {
+        <small class="field-error">Username is required</small>
+      }
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+        [class.invalid]="form.controls.password.invalid && form.controls.password.touched"
+      />
+      @if (form.controls.password.invalid && form.controls.password.touched) {
+        <small class="field-error">Password is required</small>
+      }
+
+      <button type="submit" [disabled]="submitting()">
+        {{ submitting() ? 'Logging in…' : 'Log in' }}
+      </button>
+    </form>
+  </main>
+</div>
