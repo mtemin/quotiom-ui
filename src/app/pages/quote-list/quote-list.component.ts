@@ -1,6 +1,6 @@
 import { Component, ViewEncapsulation, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of, startWith } from 'rxjs';
 import { FilteringBarComponent } from '../../components/filtering-bar/filtering-bar';
 import { CategoriesSidebarComponent } from '../../components/categories-sidebar/categories-sidebar.component';
@@ -21,6 +21,7 @@ type SortBy = 'mostLiked' | 'recentlyAdded';
   standalone: true,
   imports: [
     NavbarComponent,
+    RouterLink,
     FilteringBarComponent,
     CategoriesSidebarComponent,
     QuoteComponent,

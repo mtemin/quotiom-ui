@@ -6,6 +6,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client
   },
   {
+    path: 'quotes/new',
+    renderMode: RenderMode.Client
+  },
+  {
     path: 'quotes/:id',
     renderMode: RenderMode.Client
   },

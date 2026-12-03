@@ -25,7 +25,7 @@ export class PeopleListComponent {
   );
   protected readonly selectedTitle = signal<string | null>(null);
 
-  protected readonly state = toSignal(toLoadState(this.personService.getAll()), {
+  protected readonly state = toSignal(toLoadState(this.personService.getAllWithQuotes()), {
     initialValue: LOADING as LoadState<PersonDto[]>,
   });
 

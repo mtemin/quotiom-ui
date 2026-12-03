@@ -4,6 +4,10 @@
   <app-categories-sidebar [filter]="filter()"/>
 
   <section id="quotes">
+    <header class="quotes-header">
+      <h1>Quotes</h1>
+      <a class="add-quote-button" routerLink="/quotes/new">Add quote</a>
+    </header>
 
     <app-filtering-bar
     (sortByMostLiked)="sortBy.set('mostLiked')"

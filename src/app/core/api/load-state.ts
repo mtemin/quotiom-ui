@@ -8,6 +8,9 @@ export type LoadState<T> =
 
 export const LOADING: LoadState<never> = { status: 'loading' };
 
+export const orEmpty = <T>(source: Observable<T[]>): Observable<T[]> =>
+  source.pipe(catchError(() => of<T[]>([])));
+
 export function toLoadState<T>(source: Observable<T>): Observable<LoadState<T>> {
   return source.pipe(
     map((data): LoadState<T> => ({ status: 'loaded', data })),

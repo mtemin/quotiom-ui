@@ -1,0 +1,157 @@
+<app-navbar />
+<div class="container">
+  <main class="add-quote-page">
+    <a class="back-link" routerLink="/quotes">← Quotes</a>
+
+    @if (submitted()) {
+      <div class="card" role="status">
+        <h1>Thanks for your quote!</h1>
+        <p class="hint">It will appear on the site once a moderator approves it.</p>
+        <div class="actions">
+          <button type="button" (click)="addAnother()">Add another</button>
+          <a routerLink="/quotes">Back to quotes</a>
+        </div>
+      </div>
+    } @else {
+      <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <h1>Add a quote</h1>
+        <p class="hint">A moderator checks new quotes before they appear on the site.</p>
+
+        <label for="text">Quote</label>
+        <textarea
+          id="text"
+          rows="4"
+          formControlName="text"
+          [class.invalid]="showError('text')"
+        ></textarea>
+        @if (showError('text')) {
+          <small class="field-error">Write the quote</small>
+        }
+
+        <label for="languageCode">Language</label>
+        <select
+          id="languageCode"
+          formControlName="languageCode"
+          [class.invalid]="showError('languageCode')"
+        >
+          <option value="" disabled>Choose a language</option>
+          @for (language of languages; track language.code) {
+            <option [value]="language.code">{{ language.name }}</option>
+          }
+        </select>
+        @if (showError('languageCode')) {
+          <small class="field-error">Choose the quote's language</small>
+        }
+
+        <label for="authorName">Who said it? <span class="optional">optional</span></label>
+        <div class="author">
+          <input
+            id="authorName"
+            type="text"
+            formControlName="authorName"
+            maxlength="150"
+            autocomplete="off"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="author-matches"
+            aria-describedby="author-hint"
+            [attr.aria-expanded]="authorMatches().length > 0"
+            [attr.aria-activedescendant]="activeAuthor() >= 0 ? 'author-match-' + activeAuthor() : null"
+            (input)="searchAuthors($any($event.target).value)"
+            (keydown)="onAuthorKeydown($event)"
+            (blur)="closeAuthors()"
+          />
+          <ul
+            id="author-matches"
+            role="listbox"
+            aria-label="Matching authors"
+            [hidden]="!authorMatches().length"
+            (mousedown)="$event.preventDefault()"
+          >
+            @for (author of authorMatches(); track author.id; let i = $index) {
+              <li
+                role="option"
+                [id]="'author-match-' + i"
+                [class.active]="i === activeAuthor()"
+                [attr.aria-selected]="i === activeAuthor()"
+                (click)="pickAuthor(author)"
+              >
+                {{ author.name }}
+                @if (author.aliases.length) {
+                  <span class="aliases">{{ author.aliases.join(', ') }}</span>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+        <small id="author-hint" class="field-hint">
+          If quote is anonymous, leave empty.
+          <br>
+          Pick a match if one shows up. Otherwise we'll add the name you typed.
+        </small>
+
+        @if (sourceGroups().length) {
+          <label for="sourceId">Where is it from? <span class="optional">optional</span></label>
+          <select id="sourceId" formControlName="sourceId">
+            <option [ngValue]="null">No source</option>
+            @for (group of sourceGroups(); track group.label) {
+              <optgroup [label]="group.label">
+                @for (source of group.sources; track source.id) {
+                  <option [ngValue]="source.id">{{ source.name }}</option>
+                }
+              </optgroup>
+            }
+          </select>
+        }
+
+        @if (topics().length) {
+          <fieldset>
+            <legend>Topics <span class="optional">optional</span></legend>
+            <div class="topics">
+              @for (topic of topics(); track topic.id) {
+                <label class="topic">
+                  <input
+                    type="checkbox"
+                    [checked]="form.controls.categoryIds.value.includes(topic.id)"
+                    (change)="toggleTopic(topic.id)"
+                  />
+                  <span>{{ topic.name }}</span>
+                </label>
+              }
+            </div>
+          </fieldset>
+        }
+
+        <label for="description">Note <span class="optional">optional</span></label>
+        <textarea
+          id="description"
+          rows="2"
+          formControlName="description"
+          placeholder="Page number, context, where you found it…"
+        ></textarea>
+
+        @if (loggedOut()) {
+          <div class="form-error" role="alert">
+            <p>
+              You've been logged out.
+              <a routerLink="/login" target="_blank">Log in in a new tab</a>, then come back here and
+              try again. Your quote stays on this page.
+            </p>
+          </div>
+        } @else if (errors().length) {
+          <div class="form-error" role="alert">
+            @for (message of errors(); track $index) {
+              <p>{{ message }}</p>
+            }
+          </div>
+        }
+
+        <div class="actions">
+          <button type="submit" [disabled]="submitting()">
+            {{ submitting() ? 'Adding…' : 'Add quote' }}
+          </button>
+        </div>
+      </form>
+    }
+  </main>
+</div>

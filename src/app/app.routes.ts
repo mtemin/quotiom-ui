@@ -7,7 +7,8 @@ import {PageNotFoundComponent} from "./pages/page-not-found/page-not-found.compo
 import {QuoteDetailComponent} from "./pages/quote-list/quote-detail/quote-detail.component";
 import {LoginComponent} from "./pages/login/login.component";
 import {RegisterComponent} from "./pages/register/register.component";
-import {guestGuard} from "./core/auth";
+import {AddQuoteComponent} from "./pages/add-quote/add-quote.component";
+import {authGuard, guestGuard} from "./core/auth";
 import {PeopleListComponent} from "./pages/people/people-list.component";
 import {PersonDetailComponent} from "./pages/people/person-detail.component";
 import {SourceListComponent} from "./pages/sources/source-list.component";
@@ -33,6 +34,12 @@ export const routes: Routes = [
     path: 'quotes',
     component: QuoteListComponent,
     title: 'Quotes'
+  },
+  {
+    path: 'quotes/new',
+    component: AddQuoteComponent,
+    canActivate: [authGuard],
+    title: 'Quotiom | Add a quote'
   },
   {
     path: 'quotes/:id',

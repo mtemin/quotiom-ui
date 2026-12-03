@@ -25,7 +25,7 @@ export function matchesFilter(quote: QuoteDto, filter: QuoteFilter): boolean {
     case 'person':
       return quote.authorId === filter.id;
     case 'book':
-      return quote.quoteCategoryIds.some((c) => c.categoryId == filter.id)
+      // return quote.quoteCategoryIds.some((c) => c.categoryId == filter.id)
     case 'movie':
       return quote.sourceId === filter.id;
   }

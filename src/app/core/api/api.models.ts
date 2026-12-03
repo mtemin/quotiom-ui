@@ -65,12 +65,13 @@ export interface CreateQuoteRequest {
   description?: string | null;
   languageCode: string;
   authorId?: number | null;
+  authorName?: string | null;
   sourceId?: number | null;
   quoteGroupId?: number | null;
   categoryIds?: number[] | null;
 }
 
-export type UpdateQuoteRequest = CreateQuoteRequest;
+export type UpdateQuoteRequest = Omit<CreateQuoteRequest, 'authorName'>;
 
 export interface PersonDto {
   id: number;

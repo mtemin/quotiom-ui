@@ -2,16 +2,15 @@ import { Component, ViewEncapsulation, computed, inject, input } from '@angular/
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { AccordionModule } from '@openng/optimus-ui/accordion';
-import { Observable, catchError, of } from 'rxjs';
 import {
   CategoryService,
   PersonService,
   QuoteSourceService,
   QuoteSourceType,
+  orEmpty,
 } from '../../core/api';
 import { FilterKind, QuoteFilter, readQuoteFilter } from './quote-filter';
 
-const orEmpty = <T>(source: Observable<T[]>) => source.pipe(catchError(() => of<T[]>([])));
 interface NamedItem {
   id: number;
   name: string;
@@ -36,7 +35,9 @@ export class CategoriesSidebarComponent {
   private readonly topics = toSignal(orEmpty(inject(CategoryService).getAllWithQuotes()), {
     initialValue: [],
   });
-  private readonly people = toSignal(orEmpty(inject(PersonService).getAll()), { initialValue: [] });
+  private readonly people = toSignal(orEmpty(inject(PersonService).getAllWithQuotes()), {
+    initialValue: [],
+  });
   private readonly sources = toSignal(orEmpty(inject(QuoteSourceService).getAll()), {
     initialValue: [],
   });
