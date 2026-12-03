@@ -40,10 +40,8 @@
           display: flex;
           input{
             padding:0.5rem;
-            border:0;
+            border:1px solid #c06941;
             border-radius: 3px 0 0 3px;
-            background: #4a516e;
-
           }
           #quoteSearch{
             width:100%;
@@ -52,14 +50,14 @@
           input[type=button], input[type=submit]{
             //width:15%;
             border-radius:0 3px 3px 0;
-            background-color:royalblue;
+            background-color: #c06941;
             color:white;
             font-weight:600;
             cursor:pointer;
             //letter-spacing: 0.1rem;
             &:hover{
               transition:0.4s ease-in-out;
-              background-color: #6d90ff;
+              background-color: #ca5e2c;
 
             }
           }

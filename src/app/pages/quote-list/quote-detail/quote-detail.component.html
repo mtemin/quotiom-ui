@@ -33,9 +33,9 @@
 
       <p class="quote-attribution">
         @if (s.quote.authorId != null) {
-          <a class="quote-author" [routerLink]="['/people', s.quote.authorId]">{{ s.quote.authorName ?? 'Unknown author' }}</a>
+          <a class="quote-author" [routerLink]="['/people', s.quote.authorId]">{{ s.quote.authorName ?? 'Anonymous' }}</a>
         } @else {
-          <span class="quote-author">{{ s.quote.authorName ?? 'Unknown author' }}</span>
+          <span class="quote-author">{{ s.quote.authorName ?? 'Anonymous' }}</span>
         }
         @if (s.source; as link) {
           <span class="quote-source">
@@ -72,10 +72,9 @@
           }
           <time [attr.datetime]="s.quote.createdAt">{{ s.quote.createdAt | date: 'mediumDate' }}</time>
         </span>
-        <span class="quote-likes">
-          <i class="pi pi-thumbs-up"></i>
-          {{ s.quote.likes.length }}
-        </span>
+        @if (this.auth.isLoggedIn()) {
+          <app-like-button [quoteId]="s.quote.id" [(likes)]="s.quote.likes" />
+        }
       </footer>
     </article>
   }

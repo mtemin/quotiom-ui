@@ -39,6 +39,7 @@
   .quote-lower-body {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     margin: 1rem 0 0 0;
 
     .quote-author {
@@ -61,12 +62,6 @@
       &:hover {
         text-decoration: underline;
       }
-    }
-
-    .quote-likes {
-      margin: 0;
-      font-style: italic;
-      font-size: 0.8rem;
     }
   }
 }

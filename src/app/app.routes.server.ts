@@ -2,6 +2,10 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
   {
+    path: 'quotes',
+    renderMode: RenderMode.Client
+  },
+  {
     path: 'quotes/:id',
     renderMode: RenderMode.Client
   },

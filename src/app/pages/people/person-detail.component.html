@@ -55,7 +55,7 @@
             [id]="quote.id"
             [text]="quote.text"
             [author]="quote.authorName ?? s.data.person.name"
-            [likes]="quote.likes.length"
+            [(likes)]="quote.likes"
           />
         } @empty {
           <div class="browse-message"><p>No quotes from {{ s.data.person.name }} yet.</p></div>

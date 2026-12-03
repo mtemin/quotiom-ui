@@ -50,9 +50,9 @@
           <app-quote
             [id]="quote.id"
             [text]="quote.text"
-            [author]="quote.authorName ?? 'Unknown author'"
+            [author]="quote.authorName ?? 'Anonymous'"
             [authorId]="quote.authorId"
-            [likes]="quote.likes.length"
+            [(likes)]="quote.likes"
           />
         } @empty {
           <div class="browse-message"><p>No quotes from {{ s.data.source.name }} yet.</p></div>

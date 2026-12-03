@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { Observable, catchError, forkJoin, map, of, startWith, switchMap } from 'rxjs';
 import { AngleLeft } from '@primeicons/angular';
+import { LikeButtonComponent } from '../../../components/like-button/like-button.component';
 import { NavbarComponent } from '../../../components/navbar/navbar.component';
 import {
   CategoryDto,
@@ -17,6 +18,7 @@ import {
   getApiErrorMessages,
   sourceTypeOf,
 } from '../../../core/api';
+import { AuthService } from '../../../core/auth';
 
 interface SourceLink {
   source: QuoteSourceDto;
@@ -33,15 +35,17 @@ const LANGUAGE_NAMES: Record<string, string> = { tr: 'Türkçe', en: 'English' }
 @Component({
   selector: 'app-quote-detail',
   standalone: true,
-  imports: [NavbarComponent, RouterLink, DatePipe, AngleLeft],
+  imports: [NavbarComponent, RouterLink, DatePipe, AngleLeft, LikeButtonComponent],
   templateUrl: './quote-detail.component.html',
   styleUrl: './quote-detail.component.scss',
 })
 export class QuoteDetailComponent {
+  readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly quoteService = inject(QuoteService);
   private readonly categoryService = inject(CategoryService);
   private readonly sourceService = inject(QuoteSourceService);
+
 
   protected readonly QuoteStatus = QuoteStatus;
 
@@ -70,7 +74,7 @@ export class QuoteDetailComponent {
         const categories$ = categoryIds.size
           ? this.categoryService.getAll().pipe(
               map((all) => all.filter((c) => categoryIds.has(c.id))),
-              // Categories are secondary; still show the quote if they fail to load.
+              // show the quote even if categories fail to load.
               catchError(() => of([] as CategoryDto[])),
             )
           : of([] as CategoryDto[]);

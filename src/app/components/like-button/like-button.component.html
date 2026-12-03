@@ -1,0 +1,20 @@
+@if (failed()) {
+  <span class="like-error" role="alert">Couldn't save, try again</span>
+}
+<button
+  type="button"
+  class="like-button"
+  [class.liked]="liked()"
+  [attr.aria-pressed]="liked()"
+  [attr.aria-label]="'Like, ' + likes().length + (likes().length === 1 ? ' like' : ' likes')"
+  [attr.aria-busy]="pending()"
+  [title]="liked() ? 'Remove like' : 'Like'"
+  (click)="toggle()"
+>
+  @if (liked()) {
+    <svg data-p-icon="thumbs-up-fill" [size]="14"></svg>
+  } @else {
+    <svg data-p-icon="thumbs-up" [size]="14"></svg>
+  }
+  {{ likes().length }}
+</button>
