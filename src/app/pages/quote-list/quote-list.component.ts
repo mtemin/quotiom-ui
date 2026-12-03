@@ -1,8 +1,10 @@
 import { Component, ViewEncapsulation, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { catchError, map, of, startWith } from 'rxjs';
 import { FilteringBarComponent } from '../../components/filtering-bar/filtering-bar';
 import { CategoriesSidebarComponent } from '../../components/categories-sidebar/categories-sidebar.component';
+import { matchesFilter, readQuoteFilter } from '../../components/categories-sidebar/quote-filter';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { QuoteComponent } from '../../components/quote/quote.component';
 import { QuoteDto, QuoteService, getApiErrorMessages, isListedQuote } from '../../core/api';
@@ -33,6 +35,11 @@ export class QuoteListComponent {
   protected readonly sortBy = signal<SortBy>('recentlyAdded');
   protected readonly searchTerm = signal('');
 
+  protected readonly filter = toSignal(
+    inject(ActivatedRoute).queryParamMap.pipe(map(readQuoteFilter)),
+    { requireSync: true },
+  );
+
   protected readonly state = toSignal(
     this.quoteService.getAll().pipe(
       map((quotes): QuoteListState => ({
@@ -50,13 +57,13 @@ export class QuoteListComponent {
     if (state.status !== 'loaded') return [];
 
     const term = this.searchTerm().trim().toLocaleLowerCase();
-    const filtered = term
-      ? state.quotes.filter((q) =>
-          q.text.toLocaleLowerCase().includes(term) ||
-          (q.description?.toLocaleLowerCase().includes(term) ?? false))
-      : state.quotes;
+    const filter = this.filter();
+    const sorted = state.quotes.filter((q) =>
+      (!filter || matchesFilter(q, filter)) &&
+      (!term ||
+        q.text.toLocaleLowerCase().includes(term) ||
+        (q.description?.toLocaleLowerCase().includes(term) ?? false)));
 
-    const sorted = [...filtered];
     if (this.sortBy() === 'mostLiked') {
       sorted.sort((a, b) => b.likes.length - a.likes.length);
     } else {

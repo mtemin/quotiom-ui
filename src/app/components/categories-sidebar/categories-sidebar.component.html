@@ -1,36 +1,26 @@
 <aside id="categories-sidebar">
-  <p-accordion [value]="['0']" [multiple]="false">
-    <p-accordion-panel value="0">
-      <p-accordion-header class="p-accordion-header-link">Topics</p-accordion-header>
-      <p-accordion-content>
-        @for (topic of topics(); track topic.id) {
-          <a class="topic-link" [routerLink]="['/categories', topic.id]">{{ topic.name }}</a>
-        }
-      </p-accordion-content>
-    </p-accordion-panel>
-    <p-accordion-panel value="1">
-      <p-accordion-header class="p-accordion-header-link">People</p-accordion-header>
-      <p-accordion-content>
-        @for (person of sortedPeople(); track person.id) {
-          <a [routerLink]="['/people', person.id]">{{ person.name }}</a>
-        }
-      </p-accordion-content>
-    </p-accordion-panel>
-    <p-accordion-panel value="2">
-      <p-accordion-header class="p-accordion-header-link">Books</p-accordion-header>
-      <p-accordion-content>
-        @for (book of books(); track book.id) {
-          <a [routerLink]="['/sources', 'books', book.id]">{{ book.name }}</a>
-        }
-      </p-accordion-content>
-    </p-accordion-panel>
-    <p-accordion-panel value="3">
-      <p-accordion-header class="p-accordion-header-link">Movies</p-accordion-header>
-      <p-accordion-content>
-        @for (movie of movies(); track movie.id) {
-          <a [routerLink]="['/sources', 'movies', movie.id]">{{ movie.name }}</a>
-        }
-      </p-accordion-content>
-    </p-accordion-panel>
+  <p class="categories-sidebar-header">
+    Filter by
+    @if (filter()) {
+      <a class="clear-filter" routerLink="/quotes">Clear</a>
+    }
+  </p>
+  <p-accordion [value]="openSection" [multiple]="false">
+    @for (section of sections(); track section.kind) {
+      <p-accordion-panel [value]="section.kind">
+        <p-accordion-header class="p-accordion-header-link">{{ section.label }}</p-accordion-header>
+        <p-accordion-content>
+          @for (item of section.items; track item.id) {
+            <a
+              routerLink="/quotes"
+              [queryParams]="item.queryParams"
+              [class.topic-link]="section.kind === 'topic'"
+              [class.active]="item.active"
+              [attr.aria-current]="item.active ? 'true' : null"
+            >{{ item.name }}</a>
+          }
+        </p-accordion-content>
+      </p-accordion-panel>
+    }
   </p-accordion>
 </aside>

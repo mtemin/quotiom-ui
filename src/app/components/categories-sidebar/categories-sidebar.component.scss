@@ -11,6 +11,23 @@
 //  }
 //}
 
+.categories-sidebar-header {
+  font-weight: 600;
+  color: coral;
+  margin: 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid coral;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  .clear-filter {
+    color: whitesmoke;
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+}
+
 #categories-sidebar .topic-link{
   text-transform: capitalize;
 }
@@ -32,6 +49,11 @@
       margin:0.5rem;
       &:hover{
         transition:0.2s ease-in-out;
+        opacity:1;
+      }
+      &.active{
+        color: coral;
+        font-weight:600;
         opacity:1;
       }
       &:first-child{

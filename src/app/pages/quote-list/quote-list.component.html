@@ -1,7 +1,7 @@
 <app-navbar/>
 <div class="container">
   <main id="quotes-page">
-  <app-categories-sidebar/>
+  <app-categories-sidebar [filter]="filter()"/>
 
   <section id="quotes">
 
@@ -34,7 +34,7 @@
               [(likes)]="quote.likes"/>
           } @empty {
             <div class="quote-list-message">
-              <p>{{ searchTerm().trim() ? 'No quotes match your search.' : 'No quotes yet.' }}</p>
+              <p>{{ searchTerm().trim() ? 'No quotes match your search.' : filter() ? 'No quotes match this filter.' : 'No quotes yet.' }}</p>
             </div>
           }
         }
