@@ -1,5 +1,10 @@
-:host{
+app-categories-sidebar{
   width:18%;
+  flex-shrink:0;
+
+  @media screen and (max-width: 1000px) {
+    width:100%;
+  }
 }
 
 //#categories-sidebar .p-accordion-header-link, .p-accordion .p-accordion-content{
